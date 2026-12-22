@@ -1,0 +1,11 @@
+.venv/
+build/
+dist/
+__pycache__/
+*.py[cod]
+*.spec
+*_fillable.pdf
+*_debug.pdf
+.vscode/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,90 @@
+[paths]
+default_output_suffix = "_fillable"
+debug_output_suffix = "_debug"
+overwrite_output = false
+
+[runtime]
+pause_on_exit = false
+
+[gui]
+window_title = "im-pdf2acro"
+window_width = 660
+window_height = 390
+default_debug_pdf = false
+default_overwrite_output = false
+default_initial_dir = ""
+poll_interval_ms = 50
+header_bg_color = "#FFFFFF"
+header_border_color = "#DCDCDC"
+icon_rel_path = "assets/im-pdf2acro.ico"
+wordmark_rel_path = "assets/wordmark.png"
+app_user_model_id = "InfoMedis.im-pdf2acro.1.0.0"
+
+[detection]
+detect_tables = true
+detect_underlines = true
+detect_checkboxes = true
+detect_drawn_lines = true
+detect_signature_fields = true
+detect_status_checkboxes = true
+table_vertical_strategy = "lines_strict"
+table_horizontal_strategy = "lines_strict"
+skip_header_row = true
+skip_non_empty_cells = true
+skip_non_empty_underlines = true
+skip_non_empty_drawn_lines = true
+exclude_header_keywords = []
+status_header_keywords = ["status"]
+status_checkbox_size = 11.0
+min_cell_width = 18.0
+min_cell_height = 10.0
+underline_pattern = "_{4,}"
+underline_field_height = 14.0
+underline_y_offset = 0.0
+underline_min_width = 30.0
+checkbox_chars = ["\u2610"]
+checkbox_min_size = 6.0
+checkbox_max_size = 18.0
+checkbox_padding = 0.5
+draw_line_max_thickness = 2.0
+draw_line_y_tolerance = 1.0
+draw_line_merge_tolerance = 2.0
+draw_line_min_width = 40.0
+draw_line_max_width = 400.0
+draw_line_max_rgb = 0.5
+draw_line_field_height = 14.0
+draw_line_y_offset = 0.0
+draw_line_label_lookback_x = 160.0
+draw_line_label_y_pad = 2.0
+signature_label_keywords = ["unterschrift", "signatur"]
+signature_field_height = 24.0
+
+[field_style]
+font_name = "helv"
+font_size = 9.0
+multiline_min_height = 24.0
+cell_padding_x = 2.0
+cell_padding_y = 1.5
+border_width = 0.0
+text_color = [0.0, 0.0, 0.0]
+fill_color = [0.95, 0.97, 1.0]
+transparent_fill = true
+checkbox_font_name = "ZaDb"
+checkbox_font_size = 0.0
+checkbox_border_width = 0.75
+checkbox_border_color = [0.0, 0.0, 0.0]
+checkbox_fill_color = [1.0, 1.0, 1.0]
+checkbox_transparent_fill = false
+table_field_prefix = "tbl"
+line_field_prefix = "line"
+drawn_line_field_prefix = "dline"
+checkbox_field_prefix = "chk"
+signature_field_prefix = "sig"
+
+[debug]
+table_box_color = [0.0, 0.45, 0.85]
+line_box_color = [0.85, 0.35, 0.0]
+drawn_line_box_color = [0.1, 0.65, 0.25]
+checkbox_box_color = [0.6, 0.15, 0.75]
+signature_box_color = [0.85, 0.1, 0.1]
+box_line_width = 0.75

@@ -1,0 +1,32 @@
+{
+  "app_name": "im-pdf2acro",
+  "display_name": "im-pdf2acro",
+  "version": "1.0.0",
+  "publisher": "InfoMedis AG",
+  "entry_script": "gui.py",
+  "runtime_config": "config.toml",
+  "assets_dir": "assets",
+  "icon_file": "assets\\im-pdf2acro.ico",
+  "python_exe": ".\\.venv\\Scripts\\python.exe",
+  "dist_dir": "dist",
+  "work_dir": "build",
+  "spec_dir": "build",
+  "nsis_script": "installer\\im-pdf2acro.nsi",
+  "installer_name": "im-pdf2acro-Setup.exe",
+  "install_dir_name": "im-pdf2acro",
+  "nsis_exe": "",
+  "pyinstaller_args": [
+    "--onedir",
+    "--windowed",
+    "--noconfirm",
+    "--clean",
+    "--collect-submodules",
+    "pymupdf",
+    "--collect-binaries",
+    "pymupdf",
+    "--collect-submodules",
+    "pyhanko",
+    "--collect-data",
+    "pyhanko"
+  ]
+}
