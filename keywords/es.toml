@@ -1,0 +1,11 @@
+language = "es"
+markers = ["el", "la", "de", "por", "favor", "dirección", "direccion", "teléfono", "telefono", "lugar", "fecha", "apellidos", "firma"]
+non_signature_words = []
+signature = ["rúbrica", "rubrica"]
+signature_ambiguous = ["firma"]
+date = ["fecha", "fecha de nacimiento"]
+location = ["lugar", "localidad", "ciudad"]
+printed_name = ["letra de imprenta", "letra de molde", "mayúsculas", "mayusculas", "nombre completo", "nombre y apellidos"]
+multiline_notes = ["observaciones", "comentarios", "notas", "descripción", "descripcion", "motivo"]
+status_checkbox = ["estado", "sí/no", "si/no", "ok"]
+exclude_header = []

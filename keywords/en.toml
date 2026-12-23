@@ -1,0 +1,11 @@
+language = "en"
+markers = ["the", "and", "please", "address", "phone", "email", "signature", "printed name", "date", "place", "location", "remarks"]
+non_signature_words = []
+signature = ["signature", "sign here", "authorized signature", "initials"]
+signature_ambiguous = []
+date = ["date", "date of birth", "dob", "valid from", "valid until", "signed on"]
+location = ["place", "location", "city"]
+printed_name = ["printed name", "print name", "block letters", "block capitals", "capital letters", "full name", "name in print", "name in block letters"]
+multiline_notes = ["remarks", "comments", "notes", "description", "reason", "explanation", "additional information"]
+status_checkbox = ["status", "done", "checked", "pass/fail", "yes/no", "ok"]
+exclude_header = []

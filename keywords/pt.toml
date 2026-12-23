@@ -1,0 +1,11 @@
+language = "pt"
+markers = ["o", "a", "de", "por", "endereço", "endereco", "telefone", "local", "data", "assinatura"]
+non_signature_words = []
+signature = ["assinatura", "rubrica"]
+signature_ambiguous = []
+date = ["data", "data de nascimento"]
+location = ["local", "lugar", "cidade"]
+printed_name = ["letra de forma", "letra de imprensa", "maiúsculas", "maiusculas", "nome completo"]
+multiline_notes = ["observações", "observacoes", "comentários", "comentarios", "notas", "descrição", "descricao"]
+status_checkbox = ["estado", "status", "sim/não", "sim/nao", "ok"]
+exclude_header = []
