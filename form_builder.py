@@ -2,7 +2,7 @@ from typing import Any
 
 import pymupdf
 
-from detector import FieldCandidate
+from models import FieldCandidate
 
 
 def add_text_field(
@@ -14,6 +14,8 @@ def add_text_field(
 
     widget = pymupdf.Widget()
     widget.field_name = field.name
+    if field.label:
+        widget.field_label = field.label
     widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
     widget.rect = field.rect
     widget.text_font = str(style["font_name"])
@@ -40,6 +42,8 @@ def add_checkbox_field(
 
     widget = pymupdf.Widget()
     widget.field_name = field.name
+    if field.label:
+        widget.field_label = field.label
     widget.field_type = pymupdf.PDF_WIDGET_TYPE_CHECKBOX
     widget.rect = field.rect
     widget.text_font = str(style["checkbox_font_name"])
@@ -85,13 +89,21 @@ def draw_debug_boxes(
         "table": tuple(float(c) for c in debug_cfg["table_box_color"]),
         "underline": tuple(float(c) for c in debug_cfg["line_box_color"]),
         "drawn_line": tuple(float(c) for c in debug_cfg["drawn_line_box_color"]),
+        "box": tuple(float(c) for c in debug_cfg["box_box_color"]),
+        "scan_line": tuple(float(c) for c in debug_cfg["scan_line_box_color"]),
         "checkbox": tuple(float(c) for c in debug_cfg["checkbox_box_color"]),
         "signature": tuple(float(c) for c in debug_cfg["signature_box_color"]),
     }
     width = float(debug_cfg["box_line_width"])
+    draw_labels = bool(debug_cfg["draw_labels"])
+    label_font_size = float(debug_cfg["label_font_size"])
 
     for page_index, fields in fields_by_page.items():
         page = doc[page_index]
         for field in fields:
             color = color_map.get(field.kind, color_map["table"])
             page.draw_rect(field.rect, color=color, width=width)
+            if draw_labels:
+                tag = f"{field.source}:{field.semantic_type}"
+                text_pt = pymupdf.Point(field.rect.x0, max(label_font_size, field.rect.y0 - 1.0))
+                page.insert_text(text_pt, tag, fontsize=label_font_size, color=color)

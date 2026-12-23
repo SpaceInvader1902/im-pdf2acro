@@ -1,0 +1,11 @@
+language = "fr"
+markers = ["le", "la", "les", "et", "veuillez", "adresse", "téléphone", "telephone", "lieu", "signature", "majuscules", "date"]
+non_signature_words = []
+signature = ["signature", "visa", "paraphe"]
+signature_ambiguous = []
+date = ["date", "né le", "ne le", "née le", "valable du", "valable jusqu"]
+location = ["lieu", "localité", "localite"]
+printed_name = ["en majuscules", "lettres moulées", "lettres moulees", "caractères d'imprimerie", "caracteres d'imprimerie", "nom complet", "prénom et nom", "prenom et nom", "nom en lettres capitales"]
+multiline_notes = ["remarque", "remarques", "commentaire", "commentaires", "notes", "observation", "observations", "description", "motif"]
+status_checkbox = ["statut", "état", "etat", "oui/non", "ok"]
+exclude_header = []

@@ -12,6 +12,7 @@ $PythonExe = Join-Path $ProjectDir $Config.python_exe
 $EntryScript = Join-Path $ProjectDir $Config.entry_script
 $RuntimeConfig = Join-Path $ProjectDir $Config.runtime_config
 $AssetsDir = Join-Path $ProjectDir $Config.assets_dir
+$KeywordsDir = Join-Path $ProjectDir $Config.keywords_dir
 $IconFile = Join-Path $ProjectDir $Config.icon_file
 $DistDir = Join-Path $ProjectDir $Config.dist_dir
 $WorkDir = Join-Path $ProjectDir $Config.work_dir
@@ -32,6 +33,9 @@ if (-not (Test-Path -LiteralPath $RuntimeConfig)) {
 }
 if (-not (Test-Path -LiteralPath $AssetsDir)) {
     throw "Assets-Ordner nicht gefunden: $AssetsDir"
+}
+if (-not (Test-Path -LiteralPath $KeywordsDir)) {
+    throw "Keywords-Ordner nicht gefunden: $KeywordsDir"
 }
 if (-not (Test-Path -LiteralPath $IconFile)) {
     throw "Icon-Datei nicht gefunden: $IconFile"
@@ -80,7 +84,11 @@ try {
         "--workpath", $WorkDir,
         "--specpath", $SpecDir,
         "--icon", $IconFile
-    ) + @($Config.pyinstaller_args) + @($EntryScript)
+    ) + @($Config.pyinstaller_args)
+    if ($Config.include_opencv -and $Config.opencv_pyinstaller_args) {
+        $PyArgs += @($Config.opencv_pyinstaller_args)
+    }
+    $PyArgs += @($EntryScript)
 
     & $PythonExe @PyArgs
     if ($LASTEXITCODE -ne 0) {
@@ -105,6 +113,13 @@ if (Test-Path -LiteralPath $DistAssetsDir) {
 }
 New-Item -ItemType Directory -Path $DistAssetsDir -Force | Out-Null
 Copy-Item -Path (Join-Path $AssetsDir "*") -Destination $DistAssetsDir -Recurse -Force
+
+$DistKeywordsDir = Join-Path $AppDistDir (Split-Path $KeywordsDir -Leaf)
+if (Test-Path -LiteralPath $DistKeywordsDir) {
+    Remove-Item -LiteralPath $DistKeywordsDir -Recurse -Force
+}
+New-Item -ItemType Directory -Path $DistKeywordsDir -Force | Out-Null
+Copy-Item -Path (Join-Path $KeywordsDir "*") -Destination $DistKeywordsDir -Recurse -Force
 
 $TotalBytes = (Get-ChildItem -LiteralPath $AppDistDir -Recurse -File | Measure-Object -Property Length -Sum).Sum
 $EstimatedSizeKB = [math]::Ceiling($TotalBytes / 1024)

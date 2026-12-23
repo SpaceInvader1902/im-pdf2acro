@@ -1,0 +1,11 @@
+language = "it"
+markers = ["il", "la", "di", "per", "indirizzo", "telefono", "luogo", "data", "stampatello", "cognome", "firma", "codice"]
+non_signature_words = []
+signature = ["sottoscrizione", "visto"]
+signature_ambiguous = ["firma"]
+date = ["data", "nato il", "nata il", "valido dal", "valido fino"]
+location = ["luogo", "località", "localita"]
+printed_name = ["stampatello", "in stampatello", "nome e cognome", "nome completo", "caratteri maiuscoli"]
+multiline_notes = ["osservazioni", "note", "commenti", "commento", "descrizione", "motivazione"]
+status_checkbox = ["stato", "sì/no", "si/no", "ok"]
+exclude_header = []

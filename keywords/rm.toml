@@ -1,0 +1,11 @@
+language = "rm"
+markers = ["il", "la", "ed", "adressa", "telefon", "suttascripziun", "lieug", "lieu", "data", "prenum"]
+non_signature_words = []
+signature = ["suttascripziun", "visum"]
+signature_ambiguous = []
+date = ["data"]
+location = ["lieu", "lieug", "lieu da"]
+printed_name = ["scrittira da stampa", "num e prenum", "num cumplet"]
+multiline_notes = ["remartgas", "commentaris", "descripziun", "notizias"]
+status_checkbox = ["status", "ok"]
+exclude_header = []

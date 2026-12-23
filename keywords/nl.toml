@@ -1,0 +1,11 @@
+language = "nl"
+markers = ["de", "het", "een", "en", "adres", "telefoon", "plaats", "datum", "handtekening", "blokletters"]
+non_signature_words = []
+signature = ["handtekening", "paraaf"]
+signature_ambiguous = []
+date = ["datum", "geboortedatum"]
+location = ["plaats", "locatie"]
+printed_name = ["blokletters", "drukletters", "volledige naam", "voor- en achternaam"]
+multiline_notes = ["opmerkingen", "toelichting", "notities", "beschrijving", "reden"]
+status_checkbox = ["status", "ja/nee", "ok"]
+exclude_header = []

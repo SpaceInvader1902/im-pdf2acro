@@ -5,8 +5,10 @@ from typing import Any
 
 import pymupdf
 
-from detector import FieldCandidate, detect_page_fields
+from detector import detect_page_fields
 from form_builder import apply_fields, draw_debug_boxes
+from keywords_loader import load_keyword_packs
+from models import FieldCandidate
 from signature_builder import SignatureFieldSpecInput, append_signature_fields
 
 
@@ -19,7 +21,16 @@ class ProcessResult:
     total_fields: int
     counts: dict[str, int]
     fields_by_page: dict[int, list[FieldCandidate]]
+    ocr_pages: int
+    scan_pages: int
+    warnings: list[str]
     open_ms: float
+    ocr_ms: float
+    scan_cv_ms: float
+    tables_ms: float
+    lines_ms: float
+    checkboxes_ms: float
+    resolve_ms: float
     detect_ms: float
     build_ms: float
     save_ms: float
@@ -74,6 +85,15 @@ def check_overwrite(target_path: Path, overwrite: bool) -> None:
         )
 
 
+def _rect_to_pdf_box(
+    rect: pymupdf.Rect,
+    inv_matrix: pymupdf.Matrix,
+) -> tuple[float, float, float, float]:
+    p1 = pymupdf.Point(rect.x0, rect.y0) * inv_matrix
+    p2 = pymupdf.Point(rect.x1, rect.y1) * inv_matrix
+    return (min(p1.x, p2.x), min(p1.y, p2.y), max(p1.x, p2.x), max(p1.y, p2.y))
+
+
 def process_pdf(
     pdf_path: Path,
     cfg: dict[str, Any],
@@ -82,6 +102,7 @@ def process_pdf(
     dry_run: bool,
     debug_pdf: bool,
     overwrite_override: bool | None = None,
+    base_dir: Path | None = None,
 ) -> ProcessResult:
     if not pdf_path.is_file():
         raise FileNotFoundError(f"Eingabe-PDF nicht gefunden: {pdf_path}")
@@ -109,25 +130,49 @@ def process_pdf(
                 raise ValueError("Debug-Zielpfad darf nicht mit der Eingabe-PDF identisch sein.")
             check_overwrite(debug_path, overwrite)
 
+    keyword_packs = load_keyword_packs(cfg, base_dir=base_dir)
+
     t_start = time.perf_counter()
     doc = pymupdf.open(pdf_path)
     t_open = time.perf_counter()
 
     fields_by_page: dict[int, list[FieldCandidate]] = {}
-    page_heights: dict[int, float] = {}
+    inv_matrices: dict[int, pymupdf.Matrix] = {}
     counts = {
         "table": 0,
         "underline": 0,
         "drawn_line": 0,
+        "box": 0,
+        "scan_line": 0,
         "checkbox": 0,
         "signature": 0,
     }
+    ocr_pages = 0
+    scan_pages = 0
+    ocr_ms = 0.0
+    scan_cv_ms = 0.0
+    tables_ms = 0.0
+    lines_ms = 0.0
+    checkboxes_ms = 0.0
+    resolve_ms = 0.0
+    warnings: list[str] = []
 
     for page in doc:
-        page_heights[page.number] = float(page.mediabox_size[1])
-        page_fields = detect_page_fields(page, cfg)
-        fields_by_page[page.number] = page_fields
-        for item in page_fields:
+        inv_matrices[page.number] = ~page.transformation_matrix
+        page_result = detect_page_fields(page, cfg, keyword_packs)
+        fields_by_page[page.number] = page_result.fields
+        if page_result.is_scan:
+            scan_pages += 1
+        if page_result.used_ocr:
+            ocr_pages += 1
+        ocr_ms += page_result.ocr_ms
+        scan_cv_ms += page_result.scan_cv_ms
+        tables_ms += page_result.tables_ms
+        lines_ms += page_result.lines_ms
+        checkboxes_ms += page_result.checkboxes_ms
+        resolve_ms += page_result.resolve_ms
+        warnings.extend(page_result.warnings)
+        for item in page_result.fields:
             counts[item.kind] = counts.get(item.kind, 0) + 1
 
     t_detect = time.perf_counter()
@@ -144,7 +189,16 @@ def process_pdf(
             total_fields=sum(counts.values()),
             counts=counts,
             fields_by_page=fields_by_page,
+            ocr_pages=ocr_pages,
+            scan_pages=scan_pages,
+            warnings=warnings,
             open_ms=(t_open - t_start) * 1000.0,
+            ocr_ms=ocr_ms,
+            scan_cv_ms=scan_cv_ms,
+            tables_ms=tables_ms,
+            lines_ms=lines_ms,
+            checkboxes_ms=checkboxes_ms,
+            resolve_ms=resolve_ms,
             detect_ms=(t_detect - t_open) * 1000.0,
             build_ms=0.0,
             save_ms=0.0,
@@ -162,16 +216,15 @@ def process_pdf(
 
     sig_specs: list[SignatureFieldSpecInput] = []
     for page_index, fields in fields_by_page.items():
-        bottom_y = page_heights[page_index]
+        inv_m = inv_matrices[page_index]
         for item in fields:
             if item.kind != "signature":
                 continue
-            r = item.rect
             sig_specs.append(
                 SignatureFieldSpecInput(
                     page_index=page_index,
                     name=item.name,
-                    box=(r.x0, bottom_y - r.y1, r.x1, bottom_y - r.y0),
+                    box=_rect_to_pdf_box(item.rect, inv_m),
                 )
             )
 
@@ -193,7 +246,16 @@ def process_pdf(
         total_fields=written_widgets + written_sigs,
         counts=counts,
         fields_by_page=fields_by_page,
+        ocr_pages=ocr_pages,
+        scan_pages=scan_pages,
+        warnings=warnings,
         open_ms=(t_open - t_start) * 1000.0,
+        ocr_ms=ocr_ms,
+        scan_cv_ms=scan_cv_ms,
+        tables_ms=tables_ms,
+        lines_ms=lines_ms,
+        checkboxes_ms=checkboxes_ms,
+        resolve_ms=resolve_ms,
         detect_ms=(t_detect - t_open) * 1000.0,
         build_ms=(t_build - t_detect) * 1000.0,
         save_ms=(t_save - t_build) * 1000.0,

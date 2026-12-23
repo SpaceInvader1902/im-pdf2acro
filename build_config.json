@@ -1,11 +1,12 @@
 {
   "app_name": "im-pdf2acro",
   "display_name": "im-pdf2acro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "InfoMedis AG",
   "entry_script": "gui.py",
   "runtime_config": "config.toml",
   "assets_dir": "assets",
+  "keywords_dir": "keywords",
   "icon_file": "assets\\im-pdf2acro.ico",
   "python_exe": ".\\.venv\\Scripts\\python.exe",
   "dist_dir": "dist",
@@ -15,6 +16,7 @@
   "installer_name": "im-pdf2acro-Setup.exe",
   "install_dir_name": "im-pdf2acro",
   "nsis_exe": "",
+  "include_opencv": true,
   "pyinstaller_args": [
     "--onedir",
     "--windowed",
@@ -28,5 +30,9 @@
     "pyhanko",
     "--collect-data",
     "pyhanko"
+  ],
+  "opencv_pyinstaller_args": [
+    "--collect-all",
+    "cv2"
   ]
 }

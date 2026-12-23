@@ -35,16 +35,21 @@ def _set_windows_app_id(app_id: str) -> None:
 
 def _format_summary(result: ProcessResult) -> str:
     c = result.counts
-    return (
+    text = (
         f"Fertig: {result.page_count} Seiten, {result.total_fields} Felder "
-        f"(Tabellen={c['table']}, Unterstriche={c['underline']}, "
-        f"Linien={c['drawn_line']}, Checkboxen={c['checkbox']}, "
-        f"Signaturen={c['signature']}) | "
+        f"(Tabellen={c['table']}, Boxen={c['box']}, Unterstriche={c['underline']}, "
+        f"Linien={c['drawn_line']}, Scan-Linien={c['scan_line']}, "
+        f"Checkboxen={c['checkbox']}, Signaturen={c['signature']}) | "
+        f"Scans={result.scan_pages}, OCR={result.ocr_pages} | "
         f"open={result.open_ms:.1f}ms, detect={result.detect_ms:.1f}ms, "
         f"build={result.build_ms:.1f}ms, save={result.save_ms:.1f}ms, "
         f"sig={result.sig_ms:.1f}ms, total={result.total_ms:.1f}ms "
         f"({result.pages_per_sec:.1f} Seiten/s)"
     )
+    if result.warnings:
+        unique_warnings = list(dict.fromkeys(result.warnings))
+        text += "\nHinweise: " + " | ".join(unique_warnings)
+    return text
 
 
 class Pdf2AcroApp:
@@ -296,6 +301,7 @@ class Pdf2AcroApp:
                 dry_run=False,
                 debug_pdf=debug_pdf,
                 overwrite_override=overwrite,
+                base_dir=self.app_dir,
             )
             self.result_queue.put(("ok", result))
         except Exception as exc:

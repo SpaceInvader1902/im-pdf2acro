@@ -1,0 +1,11 @@
+language = "tr"
+markers = ["ve", "adres", "telefon", "tarih", "imza", "soyad", "lütfen", "lutfen"]
+non_signature_words = []
+signature = ["imza", "paraf"]
+signature_ambiguous = []
+date = ["tarih", "doğum tarihi", "dogum tarihi"]
+location = ["yer", "şehir", "sehir"]
+printed_name = ["matbaa harfleri", "büyük harflerle", "buyuk harflerle", "ad soyad", "adı soyadı", "adi soyadi"]
+multiline_notes = ["açıklama", "aciklama", "notlar", "yorum", "gerekçe", "gerekce"]
+status_checkbox = ["durum", "evet/hayır", "evet/hayir", "ok"]
+exclude_header = []

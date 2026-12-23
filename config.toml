@@ -8,8 +8,8 @@ pause_on_exit = false
 
 [gui]
 window_title = "im-pdf2acro"
-window_width = 660
-window_height = 390
+window_width = 680
+window_height = 420
 default_debug_pdf = false
 default_overwrite_output = false
 default_initial_dir = ""
@@ -18,46 +18,139 @@ header_bg_color = "#FFFFFF"
 header_border_color = "#DCDCDC"
 icon_rel_path = "assets/im-pdf2acro.ico"
 wordmark_rel_path = "assets/wordmark.png"
-app_user_model_id = "InfoMedis.im-pdf2acro.1.0.0"
+app_user_model_id = "InfoMedis.im-pdf2acro.1.1.0"
 
-[detection]
+[ocr]
+enabled = "auto"
+languages = "deu+fra+ita+eng"
+dpi = 300
+full_page_ocr = true
+tessdata_dir = ""
+scan_max_native_chars = 40
+scan_min_image_coverage = 0.5
+
+[scan_detection]
+enabled = "auto"
+dpi = 200
+adaptive_block_size = 15
+adaptive_c = 10
+horizontal_kernel_divisor = 40
+vertical_kernel_divisor = 40
+min_kernel_size = 15
+line_dilate_iterations = 1
+min_line_length_pt = 36.0
+max_line_length_pt = 540.0
+max_line_thickness_px = 6
+checkbox_min_size_pt = 6.0
+checkbox_max_size_pt = 20.0
+checkbox_max_aspect_ratio = 1.3
+checkbox_min_rectangularity = 0.7
+checkbox_approx_epsilon = 0.04
+checkbox_max_inner_ink_ratio = 0.15
+checkbox_border_inset_px = 2
+non_empty_ink_ratio = 0.02
+non_empty_inset_px = 3
+non_empty_min_components = 2
+non_empty_min_component_area_px = 6
+non_empty_border_span_ratio = 0.8
+min_grid_lines_for_table = 4
+field_height_pt = 14.0
+y_offset_pt = 0.0
+
+[tables]
 detect_tables = true
-detect_underlines = true
-detect_checkboxes = true
-detect_drawn_lines = true
-detect_signature_fields = true
-detect_status_checkboxes = true
-table_vertical_strategy = "lines_strict"
-table_horizontal_strategy = "lines_strict"
+use_layout = false
+primary_strategies = [["lines_strict", "lines_strict"], ["lines", "lines"]]
+enable_text_strategy_fallback = false
+text_strategy_pair = ["text", "text"]
+strategy_overlap_threshold = 0.6
+snap_tolerance = 3.0
+join_tolerance = 3.0
+edge_min_length = 3.0
+intersection_tolerance = 3.0
+min_words_vertical = 3
+min_words_horizontal = 1
 skip_header_row = true
+detect_key_value_tables = true
 skip_non_empty_cells = true
-skip_non_empty_underlines = true
-skip_non_empty_drawn_lines = true
-exclude_header_keywords = []
-status_header_keywords = ["status"]
+detect_labeled_box_cells = true
+labeled_cell_min_free_height = 18.0
+labeled_cell_min_free_ratio = 0.45
+labeled_cell_min_free_width = 50.0
+labeled_cell_min_right_ratio = 0.4
+labeled_cell_allow_right_space = false
+labeled_cell_text_gap = 2.0
+detect_status_checkboxes = true
 status_checkbox_size = 11.0
 min_cell_width = 18.0
 min_cell_height = 10.0
-underline_pattern = "_{4,}"
+enable_cell_fallback = true
+min_fallback_cells = 2
+skip_non_empty_scan_cells = true
+
+[labels]
+keywords_dir = "keywords"
+enabled_languages = []
+auto_detect_language = true
+split_combined_fields = false
+lookback_left_x = 180.0
+lookback_left_y_pad = 3.0
+look_below_y = 22.0
+look_below_x_pad = 4.0
+look_above_y = 18.0
+look_above_x_pad = 4.0
+max_field_name_length = 64
+
+[detection]
+detect_underlines = true
+detect_checkboxes = true
+detect_drawn_lines = true
+detect_drawn_boxes = true
+detect_signature_fields = true
+skip_non_empty_underlines = true
+skip_non_empty_drawn_lines = true
+skip_non_empty_boxes = true
+exclude_header_keywords = []
+underline_patterns = ["_{4,}", "\\.{6,}", "…{3,}"]
+underline_max_char_gap = 4.0
+skip_toc_dotlines = true
+toc_page_number_pattern = "^\\s*\\d{1,4}\\s*$"
 underline_field_height = 14.0
 underline_y_offset = 0.0
 underline_min_width = 30.0
-checkbox_chars = ["\u2610"]
+checkbox_chars = ["\u2610", "\u25a1", "\u25a2"]
+checkbox_text_patterns = ["\\[\\s?\\]"]
 checkbox_min_size = 6.0
 checkbox_max_size = 18.0
+checkbox_max_aspect_ratio = 1.35
 checkbox_padding = 0.5
-draw_line_max_thickness = 2.0
-draw_line_y_tolerance = 1.0
-draw_line_merge_tolerance = 2.0
-draw_line_min_width = 40.0
-draw_line_max_width = 400.0
-draw_line_max_rgb = 0.5
+draw_line_max_thickness = 2.5
+draw_line_y_tolerance = 1.5
+draw_line_merge_tolerance = 3.0
+draw_line_min_width = 36.0
+draw_line_max_width = 540.0
+draw_line_max_rgb = 0.75
 draw_line_field_height = 14.0
 draw_line_y_offset = 0.0
-draw_line_label_lookback_x = 160.0
-draw_line_label_y_pad = 2.0
-signature_label_keywords = ["unterschrift", "signatur"]
-signature_field_height = 24.0
+draw_line_skip_unlabeled_in_header_pt = 85.0
+draw_line_header_min_width_ratio = 0.6
+box_min_width = 36.0
+box_min_height = 11.0
+box_max_height = 240.0
+box_max_page_coverage = 0.9
+box_stroke_max_rgb = 0.75
+box_fill_min_rgb = 0.85
+box_max_stroke_width = 2.5
+signature_field_height = 48.0
+signature_min_height = 22.0
+signature_top_clearance = 2.0
+text_placeholder_chars_regex = "[_\\s\\.…\\-]+"
+
+[resolver]
+priority_order = ["existing_widget", "signature", "checkbox", "table", "box", "drawn_line", "underline", "scan_line"]
+overlap_min_area_ratio = 0.35
+min_field_width = 6.0
+min_field_height = 6.0
 
 [field_style]
 font_name = "helv"
@@ -78,13 +171,20 @@ checkbox_transparent_fill = false
 table_field_prefix = "tbl"
 line_field_prefix = "line"
 drawn_line_field_prefix = "dline"
+box_field_prefix = "box"
+scan_line_field_prefix = "sline"
 checkbox_field_prefix = "chk"
 signature_field_prefix = "sig"
+default_signature_tooltip = "Unterschrift"
 
 [debug]
 table_box_color = [0.0, 0.45, 0.85]
 line_box_color = [0.85, 0.35, 0.0]
 drawn_line_box_color = [0.1, 0.65, 0.25]
+box_box_color = [0.0, 0.6, 0.6]
+scan_line_box_color = [0.85, 0.55, 0.0]
 checkbox_box_color = [0.6, 0.15, 0.75]
 signature_box_color = [0.85, 0.1, 0.1]
 box_line_width = 0.75
+draw_labels = true
+label_font_size = 6.0

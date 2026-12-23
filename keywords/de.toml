@@ -1,0 +1,11 @@
+language = "de"
+markers = ["der", "die", "das", "und", "bitte", "strasse", "straße", "telefon", "plz", "firma", "unterschrift", "druckschrift", "ort", "datum"]
+non_signature_words = ["firma"]
+signature = ["unterschrift", "signatur", "visum", "rechtsgültig", "rechtsgueltig", "handzeichen"]
+signature_ambiguous = []
+date = ["datum", "geboren am", "geb.-dat", "geb. dat", "gültig ab", "gueltig ab", "gültig bis", "gueltig bis"]
+location = ["ort", "ausstellungsort", "wohnort"]
+printed_name = ["druckschrift", "druckbuchstaben", "blockschrift", "name in druckschrift", "name in blockschrift", "vollständiger name", "vollstaendiger name", "vor- und nachname", "vorname und name", "vorname / name"]
+multiline_notes = ["bemerkung", "bemerkungen", "kommentar", "notizen", "begründung", "begruendung", "beschreibung", "mitteilung", "anmerkung", "anmerkungen"]
+status_checkbox = ["status", "erledigt", "geprüft", "geprueft", "ja/nein", "ok"]
+exclude_header = []

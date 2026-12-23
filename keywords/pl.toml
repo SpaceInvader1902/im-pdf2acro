@@ -1,0 +1,11 @@
+language = "pl"
+markers = ["i", "oraz", "adres", "telefon", "miejscowość", "miejscowosc", "data", "podpis", "nazwisko"]
+non_signature_words = []
+signature = ["podpis", "parafa"]
+signature_ambiguous = []
+date = ["data", "data urodzenia"]
+location = ["miejscowość", "miejscowosc", "miejsce"]
+printed_name = ["drukowanymi literami", "pismo drukowane", "imię i nazwisko", "imie i nazwisko", "pełne imię", "pelne imie"]
+multiline_notes = ["uwagi", "komentarz", "notatki", "opis", "uzasadnienie"]
+status_checkbox = ["status", "tak/nie", "ok"]
+exclude_header = []
